@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stickgeon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="gameRoot">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="ui" class="hidden">
+      <div class="panel">
+        <div class="label">Health</div>
+        <div class="healthBar"><div id="healthFill"></div></div>
+      </div>
+      <div class="panel">
+        <div class="label">Weapon</div>
+        <div id="weaponName">None</div>
+      </div>
+      <div class="panel">
+        <div class="label">Wave</div>
+        <div id="waveText">1</div>
+      </div>
+    </div>
+
+    <section id="menuScreen" class="screen menuScreen">
+      <div class="menuCard">
+        <h1>Stickgeon</h1>
+        <p class="tagline">A silly little fantasy dungeon where your mouse cursor is the hero.</p>
+        <button id="startBtn">Start</button>
+        <button id="settingsBtn">Settings</button>
+        <button id="exitBtn">Exit</button>
+      </div>
+    </section>
+
+    <section id="settingsScreen" class="screen hidden settingsScreen">
+      <div class="settingsCard">
+        <button id="backFromSettingsBtn" class="backBtn">← Back</button>
+        <h2>Settings</h2>
+        <div class="settingRow">
+          <div>
+            <strong>Vibration</strong>
+            <small>Small screen shake on hits, crits, axe waves, and hammer shockwaves.</small>
+          </div>
+          <button id="vibrationBtn" class="toggleBtn">On</button>
+        </div>
+        <div class="settingRow">
+          <div>
+            <strong>Music</strong>
+            <small>Simple generated dungeon background music.</small>
+          </div>
+          <button id="musicBtn" class="toggleBtn">On</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dialogueScreen" class="screen hidden dialogueScreen">
+      <div class="dialogueStage">
+        <canvas id="portraitCanvas" width="220" height="220"></canvas>
+        <div class="dialogueBox">
+          <div id="speakerName">Stickman</div>
+          <div id="dialogueText"></div>
+          <div class="continueHint">Click or press Space to continue</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="weaponScreen" class="screen hidden weaponScreen">
+      <h2>Choose Your Weapon</h2>
+      <p>The cursor becomes your selected weapon during gameplay.</p>
+      <div class="weaponGrid">
+        <div class="weaponCard" data-weapon="sword">
+          <div class="weaponIcon">🗡️</div>
+          <h3>Sword</h3>
+          <p>Fast attack speed. Higher critical hit chance. Best for precise single-target attacks.</p>
+        </div>
+        <div class="weaponCard" data-weapon="axe">
+          <div class="weaponIcon">🪓</div>
+          <h3>Axe</h3>
+          <p>Slower than sword. Sends a frontal slash wave that can hit grouped enemies.</p>
+        </div>
+        <div class="weaponCard" data-weapon="hammer">
+          <div class="weaponIcon">🔨</div>
+          <h3>Hammer</h3>
+          <p>Slowest weapon. Every hit creates an area shockwave around the clicked enemy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameOverScreen" class="screen hidden">
+      <div class="menuCard compactCard">
+        <h2 id="endTitle">Game Over</h2>
+        <p id="endMessage">The dungeon got you.</p>
+        <button id="retryBtn">Try Again</button>
+        <button id="menuBtn">Main Menu</button>
+      </div>
+    </section>
+
+    <section id="exitScreen" class="screen hidden">
+      <div class="menuCard compactCard">
+        <h2>Game Closed</h2>
+        <p>Stickgeon has been terminated. You can close this browser tab now.</p>
+        <button id="reopenBtn">Return to Menu</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
